@@ -19,6 +19,10 @@ spring:
       mail.smtp.connectiontimeout: 5000
       mail.smtp.timeout: 5000
       mail.smtp.writetimeout: 5000
+  task:
+    execution:
+      # The WebSocket broker declares its own executors; keep the pool used by @Async.
+      mode: force
   mvc:
     problemdetails:
       enabled: true
