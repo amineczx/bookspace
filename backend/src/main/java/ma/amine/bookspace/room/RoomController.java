@@ -1,10 +1,12 @@
 package ma.amine.bookspace.room;
 
 import jakarta.validation.Valid;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import ma.amine.bookspace.security.CurrentUser;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -32,8 +34,12 @@ public class RoomController {
     @GetMapping
     public List<RoomResponse> list(@RequestParam(required = false) Integer minCapacity,
                                    @RequestParam(required = false) Set<Equipment> equipment,
+                                   @RequestParam(required = false)
+                                   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime from,
+                                   @RequestParam(required = false)
+                                   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime to,
                                    Authentication authentication) {
-        return service.search(minCapacity, equipment, CurrentUser.isStaff(authentication));
+        return service.search(minCapacity, equipment, from, to, CurrentUser.isStaff(authentication));
     }
 
     @GetMapping("/{id}")

@@ -20,6 +20,8 @@ spring:
       enabled: true
 
 app:
+  # Timezone of the rooms: booking times are local times of this zone.
+  timezone: ${APP_TIMEZONE:Africa/Casablanca}
   jwt:
     secret: ${JWT_SECRET}
     expiration: ${JWT_EXPIRATION:8h}

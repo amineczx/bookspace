@@ -1,8 +1,11 @@
 package ma.amine.bookspace.room;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
+import ma.amine.bookspace.booking.BookingRepository;
+import ma.amine.bookspace.web.BusinessRuleException;
 import ma.amine.bookspace.web.NotFoundException;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -15,10 +18,20 @@ public class RoomService {
 
     private final RoomRepository rooms;
 
+    private final BookingRepository bookings;
+
+    /** With {@code from} and {@code to}, only active rooms free on the whole period are kept. */
     @Transactional(readOnly = true)
-    public List<RoomResponse> search(Integer minCapacity, Set<Equipment> equipment, boolean includeInactive) {
+    public List<RoomResponse> search(Integer minCapacity, Set<Equipment> equipment, LocalDateTime from,
+                                     LocalDateTime to, boolean includeInactive) {
+        boolean byPeriod = from != null || to != null;
+        if (byPeriod && (from == null || to == null || !to.isAfter(from))) {
+            throw new BusinessRuleException("'from' and 'to' go together, with 'to' after 'from'");
+        }
+        Set<Long> busy = byPeriod ? Set.copyOf(bookings.findBusyRoomIds(from, to)) : Set.of();
         return rooms.findAll(Sort.by("name")).stream()
                 .filter(r -> includeInactive || r.isActive())
+                .filter(r -> !byPeriod || r.isActive() && !busy.contains(r.getId()))
                 .filter(r -> minCapacity == null || r.getCapacity() >= minCapacity)
                 .filter(r -> equipment == null || r.getEquipment().containsAll(equipment))
                 .map(RoomResponse::from)
