@@ -1,0 +1,17 @@
+<mat-toolbar>
+  <span>BookSpace</span>
+  <span class="spacer"></span>
+  <button matButton (click)="auth.logout()">Déconnexion</button>
+</mat-toolbar>
+
+@if (auth.user(); as user) {
+  <main>
+    <mat-card>
+      <h1>Bienvenue, {{ user.name }}</h1>
+      <p>
+        Rôle : <strong>{{ user.role }}</strong>
+      </p>
+      <p>{{ user.email }}</p>
+    </mat-card>
+  </main>
+}
