@@ -87,6 +87,18 @@ class BookingIntegrationTest {
                 .andExpect(jsonPath("$.status").value("CANCELLED"));
         // The period is free again.
         send(post("/api/bookings"), admin, booking).andExpect(status().isCreated());
+
+        // The calendar is open to everyone, without the details of other people's bookings.
+        mvc.perform(get("/api/bookings/calendar").param("from", day.toString()).param("to", day.toString())
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + user))
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].mine").value(false))
+                .andExpect(jsonPath("$[0].title").value(org.hamcrest.Matchers.nullValue()));
+        mvc.perform(get("/api/stats").header(HttpHeaders.AUTHORIZATION, "Bearer " + user))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/api/stats").header(HttpHeaders.AUTHORIZATION, "Bearer " + admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.bookingsPerDay.length()").value(7));
     }
 
     private ResultActions send(MockHttpServletRequestBuilder request,
