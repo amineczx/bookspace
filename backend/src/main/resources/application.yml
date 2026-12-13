@@ -1,0 +1,27 @@
+server:
+  port: ${BACKEND_PORT:8082}
+
+spring:
+  application:
+    name: bookspace
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/bookspace}
+    username: ${DB_USER:bookspace}
+    password: ${DB_PASSWORD:bookspace}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1026}
+  mvc:
+    problemdetails:
+      enabled: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration: ${JWT_EXPIRATION:8h}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:}
