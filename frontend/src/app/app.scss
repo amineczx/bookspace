@@ -1,0 +1,46 @@
+.navbar {
+  gap: 8px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+.brand {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+  margin-right: 16px;
+}
+
+.current {
+  background: var(--mat-sys-secondary-container);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font: var(--mat-sys-body-medium);
+  line-height: 1.2;
+  white-space: nowrap;
+
+  small {
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.narrow {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: inline-block;
+  }
+}

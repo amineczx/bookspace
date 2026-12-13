@@ -1,0 +1,57 @@
+<main class="page">
+  <a matButton routerLink="/rooms"><mat-icon>arrow_back</mat-icon> Salles</a>
+
+  @if (room(); as room) {
+    <h1>{{ room.name }}</h1>
+    <p>{{ room.description }} · {{ room.capacity }} places · étage {{ room.floor }}</p>
+    <ul class="tags">
+      @for (item of room.equipment; track item) {
+        <li>{{ labels[item] }}</li>
+      }
+    </ul>
+
+    <div class="day">
+      <button matIconButton (click)="shift(-1)" aria-label="Jour précédent">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>Date</mat-label>
+        <input matInput type="date" #date [value]="day()" (change)="pick(date.value)" />
+      </mat-form-field>
+      <button matIconButton (click)="shift(1)" aria-label="Jour suivant">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+
+    <ul class="slots">
+      @for (slot of planning(); track slot.start) {
+        <li>
+          <button
+            type="button"
+            [class]="slot.state"
+            [disabled]="slot.state !== 'free'"
+            (click)="book(slot)"
+          >
+            <span>{{ slot.start.slice(0, 5) }} - {{ slot.end.slice(0, 5) }}</span>
+            <strong>
+              @switch (slot.state) {
+                @case ('free') {
+                  Libre
+                }
+                @case ('busy') {
+                  Occupé
+                }
+                @case ('past') {
+                  Passé
+                }
+                @default {
+                  Fermé
+                }
+              }
+            </strong>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</main>

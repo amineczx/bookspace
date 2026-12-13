@@ -1,0 +1,52 @@
+@if (auth.user(); as user) {
+  <mat-toolbar class="navbar">
+    <button matIconButton class="narrow" [matMenuTriggerFor]="mainMenu" aria-label="Menu">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <a class="brand" routerLink="/">BookSpace</a>
+    <nav class="wide">
+      @for (link of links; track link.path) {
+        <a matButton [routerLink]="link.path" routerLinkActive="current">{{ link.label }}</a>
+      }
+      @if (auth.isStaff()) {
+        <button matButton [matMenuTriggerFor]="adminMenu">Administration</button>
+      }
+    </nav>
+    <span class="spacer"></span>
+    <span class="who">
+      <strong>{{ user.name }}</strong>
+      <small>{{ roleLabels[user.role] }}</small>
+    </span>
+    <button matIconButton (click)="auth.logout()" aria-label="Déconnexion" title="Déconnexion">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </mat-toolbar>
+}
+
+<mat-menu #adminMenu="matMenu">
+  @for (link of adminLinks; track link.path) {
+    <a mat-menu-item [routerLink]="link.path">
+      <mat-icon>{{ link.icon }}</mat-icon>
+      {{ link.label }}
+    </a>
+  }
+</mat-menu>
+
+<mat-menu #mainMenu="matMenu">
+  @for (link of links; track link.path) {
+    <a mat-menu-item [routerLink]="link.path">
+      <mat-icon>{{ link.icon }}</mat-icon>
+      {{ link.label }}
+    </a>
+  }
+  @if (auth.isStaff()) {
+    @for (link of adminLinks; track link.path) {
+      <a mat-menu-item [routerLink]="link.path">
+        <mat-icon>{{ link.icon }}</mat-icon>
+        {{ link.label }}
+      </a>
+    }
+  }
+</mat-menu>
+
+<router-outlet />

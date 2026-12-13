@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, map, tap } from 'rxjs';
 
@@ -27,6 +27,10 @@ export class AuthService {
   private readonly currentUser = signal<User | null>(null);
 
   readonly user = this.currentUser.asReadonly();
+  readonly isStaff = computed(() => {
+    const role = this.currentUser()?.role;
+    return role === 'ADMIN' || role === 'MANAGER';
+  });
 
   get token(): string | null {
     return localStorage.getItem(TOKEN_KEY);

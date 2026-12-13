@@ -1,0 +1,27 @@
+<main class="page">
+  <h1>Mes réservations</h1>
+
+  @for (group of groups(); track group.title) {
+    <h2>{{ group.title }}</h2>
+    @for (booking of group.list; track booking.id) {
+      <mat-card appearance="outlined" [class.cancelled]="booking.status === 'CANCELLED'">
+        <mat-card-content>
+          <div>
+            <strong>{{ booking.title }}</strong> · {{ booking.roomName }}
+            <div class="muted">
+              {{ booking.start | date: 'EEEE d MMMM, HH:mm' }} - {{ booking.end | date: 'HH:mm' }} ·
+              {{ booking.participants }} participant(s) · {{ statusLabels[booking.status] }}
+            </div>
+          </div>
+          @if (cancellable(booking)) {
+            <button matButton="outlined" (click)="cancel(booking)">Annuler</button>
+          } @else if (group.title === 'À venir' && booking.status !== 'CANCELLED') {
+            <small class="muted">Annulation close (moins d'1 h avant le début)</small>
+          }
+        </mat-card-content>
+      </mat-card>
+    } @empty {
+      <p class="muted">{{ group.empty }}</p>
+    }
+  }
+</main>

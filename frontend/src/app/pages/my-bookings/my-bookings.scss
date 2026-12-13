@@ -1,0 +1,16 @@
+mat-card {
+  margin-bottom: 8px;
+}
+
+mat-card-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 12px;
+}
+
+.cancelled {
+  opacity: 0.6;
+}

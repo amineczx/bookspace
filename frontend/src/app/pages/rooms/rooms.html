@@ -1,0 +1,65 @@
+<main class="page">
+  <h1>Salles</h1>
+
+  <form class="filters" [formGroup]="form" (ngSubmit)="search()">
+    <mat-form-field>
+      <mat-label>Capacité minimale</mat-label>
+      <input matInput type="number" min="1" formControlName="minCapacity" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Équipements</mat-label>
+      <mat-select formControlName="equipment" multiple>
+        @for (item of equipmentList; track item) {
+          <mat-option [value]="item">{{ labels[item] }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Libre le</mat-label>
+      <input matInput type="date" formControlName="date" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>De</mat-label>
+      <input matInput type="time" step="1800" formControlName="from" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>À</mat-label>
+      <input matInput type="time" step="1800" formControlName="to" />
+    </mat-form-field>
+    <div class="actions">
+      <button matButton="filled" type="submit">Filtrer</button>
+      <button matButton type="button" (click)="reset()">Effacer</button>
+    </div>
+  </form>
+
+  @if (rooms(); as list) {
+    <div class="grid">
+      @for (room of list; track room.id) {
+        <mat-card appearance="outlined">
+          <mat-card-header>
+            <mat-card-title>{{ room.name }}</mat-card-title>
+            <mat-card-subtitle>
+              {{ room.capacity }} places · étage {{ room.floor }}
+              @if (!room.active) {
+                · <strong>désactivée</strong>
+              }
+            </mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p>{{ room.description }}</p>
+            <ul class="tags">
+              @for (item of room.equipment; track item) {
+                <li>{{ labels[item] }}</li>
+              }
+            </ul>
+          </mat-card-content>
+          <mat-card-actions align="end">
+            <a matButton="tonal" [routerLink]="['/rooms', room.id]">Voir le planning</a>
+          </mat-card-actions>
+        </mat-card>
+      } @empty {
+        <p class="muted">Aucune salle ne correspond à ces critères.</p>
+      }
+    </div>
+  }
+</main>

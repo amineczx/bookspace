@@ -1,0 +1,67 @@
+<main class="page calendar">
+  <h1>Calendrier de la semaine</h1>
+
+  <div class="controls">
+    <button matIconButton (click)="shift(-1)" aria-label="Semaine précédente">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    <strong>Semaine du {{ monday() | date: 'd MMMM y' }}</strong>
+    <button matIconButton (click)="shift(1)" aria-label="Semaine suivante">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+    <button matButton (click)="current()">Cette semaine</button>
+    <span class="spacer"></span>
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Salle</mat-label>
+      <mat-select [value]="roomId()" (selectionChange)="roomId.set($event.value)">
+        <mat-option [value]="null">Toutes les salles</mat-option>
+        @for (room of rooms(); track room.id) {
+          <mat-option [value]="room.id">{{ room.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="scroll">
+    <div class="week">
+      <div class="hours">
+        @for (hour of hours; track hour) {
+          <span>{{ hour }}</span>
+        }
+      </div>
+      @for (day of days(); track day.date) {
+        <section>
+          <h2 [class.today]="day.date === today">{{ day.date | date: 'EEE d' }}</h2>
+          <div class="column">
+            @for (block of day.blocks; track block.entry.id) {
+              <a
+                class="event"
+                [class.mine]="block.entry.mine"
+                [style.top.%]="block.top"
+                [style.height.%]="block.height"
+                [style.left.%]="block.left"
+                [style.width.%]="block.width"
+                [routerLink]="['/rooms', block.entry.roomId]"
+                [queryParams]="{ date: day.date }"
+                [title]="
+                  block.entry.roomName +
+                  ' ' +
+                  block.entry.start.slice(11, 16) +
+                  '-' +
+                  block.entry.end.slice(11, 16) +
+                  (block.entry.title
+                    ? ' · ' + block.entry.title + ' (' + block.entry.userName + ')'
+                    : '')
+                "
+              >
+                <strong>{{ block.entry.roomName }}</strong>
+                <span>{{ block.entry.start.slice(11, 16) }} {{ block.entry.title }}</span>
+              </a>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+  <p class="muted">Vos réservations sont mises en évidence.</p>
+</main>

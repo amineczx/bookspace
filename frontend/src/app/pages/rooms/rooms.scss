@@ -1,0 +1,15 @@
+.actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+mat-card-content {
+  flex: 1;
+}
