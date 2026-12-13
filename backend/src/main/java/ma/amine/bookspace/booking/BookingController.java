@@ -37,6 +37,14 @@ public class BookingController {
         return service.mine(authentication.getName());
     }
 
+    @GetMapping("/calendar")
+    public List<CalendarEntry> calendar(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+            Authentication authentication) {
+        return service.calendar(from, to, authentication.getName(), CurrentUser.isStaff(authentication));
+    }
+
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
     public List<BookingResponse> search(

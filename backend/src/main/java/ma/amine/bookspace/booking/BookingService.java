@@ -81,6 +81,18 @@ public class BookingService {
         return list((root, query, cb) -> cb.equal(root.get("user").get("email"), email));
     }
 
+    /** Active bookings of the days {@code from} to {@code to}, readable by everyone: details are masked. */
+    @Transactional(readOnly = true)
+    public List<CalendarEntry> calendar(LocalDate from, LocalDate to, String email, boolean staff) {
+        if (to.isBefore(from) || from.plusDays(31).isBefore(to)) {
+            throw new BusinessRuleException("The calendar covers 1 to 31 days");
+        }
+        return bookings.findInPeriod(from.atStartOfDay(), to.plusDays(1).atStartOfDay()).stream()
+                .filter(b -> b.getStatus() != BookingStatus.CANCELLED)
+                .map(b -> CalendarEntry.from(b, email, staff))
+                .toList();
+    }
+
     /** All bookings; every filter is optional. {@code date} keeps the bookings that touch that day. */
     @Transactional(readOnly = true)
     public List<BookingResponse> search(Long roomId, LocalDate date, BookingStatus status) {

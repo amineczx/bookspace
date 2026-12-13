@@ -33,6 +33,13 @@ public interface BookingRepository extends JpaRepository<Booking, Long>, JpaSpec
               and b.start < :end and b.end > :start""")
     List<Long> findBusyRoomIds(LocalDateTime start, LocalDateTime end);
 
+    /** Every booking touching the period, cancelled ones included. */
+    @Query("""
+            select b from Booking b join fetch b.room join fetch b.user
+            where b.start < :end and b.end > :start
+            order by b.start, b.id""")
+    List<Booking> findInPeriod(LocalDateTime start, LocalDateTime end);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select b from Booking b where b.id = :id")
     Optional<Booking> findByIdForUpdate(Long id);
