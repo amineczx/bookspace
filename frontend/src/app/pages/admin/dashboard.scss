@@ -1,0 +1,36 @@
+.tiles,
+.charts {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.tiles {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
+  mat-card {
+    padding: 16px;
+  }
+
+  strong {
+    font: var(--mat-sys-display-small);
+  }
+}
+
+.charts {
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+
+  mat-card {
+    padding: 16px;
+    min-width: 0;
+  }
+}
+
+.chart {
+  position: relative;
+  height: 300px;
+}
+
+td {
+  padding: 2px 16px 2px 0;
+}

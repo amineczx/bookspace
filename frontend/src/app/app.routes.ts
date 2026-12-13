@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { authGuard } from './auth/auth.guard';
+import { staffGuard } from './auth/role.guard';
 import { Login } from './pages/login/login';
 import { Register } from './pages/register/register';
 
@@ -31,6 +32,29 @@ export const routes: Routes = [
         path: 'my-bookings',
         title: 'Mes réservations - BookSpace',
         loadComponent: () => import('./pages/my-bookings/my-bookings').then((m) => m.MyBookings),
+      },
+      {
+        path: 'admin',
+        canActivate: [staffGuard],
+        children: [
+          { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+          {
+            path: 'dashboard',
+            title: 'Tableau de bord - BookSpace',
+            loadComponent: () => import('./pages/admin/dashboard').then((m) => m.Dashboard),
+          },
+          {
+            path: 'rooms',
+            title: 'Gestion des salles - BookSpace',
+            loadComponent: () => import('./pages/admin/admin-rooms').then((m) => m.AdminRooms),
+          },
+          {
+            path: 'bookings',
+            title: 'Toutes les réservations - BookSpace',
+            loadComponent: () =>
+              import('./pages/admin/admin-bookings').then((m) => m.AdminBookings),
+          },
+        ],
       },
     ],
   },

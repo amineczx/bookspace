@@ -1,0 +1,80 @@
+<main class="page">
+  <h1>Tableau de bord</h1>
+
+  @if (stats(); as stats) {
+    <p class="muted">Du {{ stats.from | date: 'd MMMM' }} au {{ stats.to | date: 'd MMMM y' }}</p>
+
+    <div class="tiles">
+      <mat-card appearance="outlined">
+        <span>Réservations</span><strong>{{ totals()?.bookings }}</strong>
+      </mat-card>
+      <mat-card appearance="outlined">
+        <span>Occupation moyenne</span><strong>{{ totals()?.occupancy?.toFixed(1) }} %</strong>
+      </mat-card>
+      <mat-card appearance="outlined">
+        <span>Annulations</span><strong>{{ stats.cancellations }}</strong>
+      </mat-card>
+    </div>
+
+    <div class="charts">
+      <mat-card appearance="outlined">
+        <h2>Taux d'occupation par salle (%)</h2>
+        <div class="chart">
+          <canvas
+            baseChart
+            type="bar"
+            [data]="occupancy()"
+            [options]="occupancyOptions"
+            aria-label="Taux d'occupation par salle"
+            role="img"
+          ></canvas>
+        </div>
+        <details>
+          <summary>Voir les chiffres</summary>
+          <table>
+            @for (room of stats.occupancy; track room.roomId) {
+              <tr>
+                <td>{{ room.roomName }}</td>
+                <td>{{ room.rate }} %</td>
+              </tr>
+            }
+          </table>
+        </details>
+      </mat-card>
+
+      <mat-card appearance="outlined">
+        <h2>Réservations par jour</h2>
+        <div class="chart">
+          <canvas
+            baseChart
+            type="bar"
+            [data]="perDay()"
+            [options]="perDayOptions"
+            aria-label="Nombre de réservations par jour"
+            role="img"
+          ></canvas>
+        </div>
+        <details>
+          <summary>Voir les chiffres</summary>
+          <table>
+            @for (day of stats.bookingsPerDay; track day.date) {
+              <tr>
+                <td>{{ day.date | date: 'EEEE d MMMM' }}</td>
+                <td>{{ day.count }}</td>
+              </tr>
+            }
+          </table>
+        </details>
+      </mat-card>
+    </div>
+
+    <h2>Top 5 des salles</h2>
+    <ol>
+      @for (room of stats.topRooms; track room.roomId) {
+        <li>{{ room.roomName }} : {{ room.count }} réservation(s)</li>
+      } @empty {
+        <li class="muted">Aucune réservation sur la période.</li>
+      }
+    </ol>
+  }
+</main>
