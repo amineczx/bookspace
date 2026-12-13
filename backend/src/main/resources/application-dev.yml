@@ -1,0 +1,7 @@
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4202}
+  demo:
+    admin-password: ${DEMO_ADMIN_PASSWORD:Admin123!}
+    manager-password: ${DEMO_MANAGER_PASSWORD:Manager123!}
+    user-password: ${DEMO_USER_PASSWORD:User123!}
